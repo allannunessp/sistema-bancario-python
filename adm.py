@@ -1,7 +1,7 @@
 import sqlite3
 
-conection  = sqlite3.connect("banco.db")
-cursor = conection
+conection = sqlite3.connect("banco.db")
+cursor = conection.cursor()
 
 cursor.execute("""
 CREATE TABLE IF NOT EXISTS users (
@@ -13,77 +13,102 @@ CREATE TABLE IF NOT EXISTS users (
 """)
 
 
-
-def abrirConta(nome, conta , valor ):
-    print ("Conta Criada")
-    cursor.execute("INSERT INTO users ( nome, conta , valor) VALUES (?,?,?)",
-                   (nome, conta , valor))
-    conection.commit()
-    print("\n")
-
-def atualizar(conta, nome, valor):
-    print("Atualizar Conta")
+def abrirConta(nome, conta, valor):
+    print("Conta Criada")
     cursor.execute(
-        "UPDATE users SET nome = ? , valor = ? WHERE conta = ? ", (nome, conta, valor)
+        "INSERT INTO users ( nome, conta , valor) VALUES (?,?,?)", (nome, conta, valor)
     )
     conection.commit()
+
     print("\n")
 
 
-def deletar(nome):
-    print(" Deletar Conta")
+def atualizar(conta, novo_valor):
     cursor.execute(
-        "DELETE FROM users WHERE cod = ? ",(
-            conta,
-        )
+        "UPDATE users SET  valor = ? WHERE conta = ? ", ( novo_valor , conta)
     )
     conection.commit()
-    print("\n")
+    if cursor.rowcount == 0:
+        print("Erro: Nenhuma conta encontrada com esse número!\n")
+    else:
+        print(f"Saldo da conta {conta} atualizado para R${novo_valor:.2f}!\n")
+    
 
 
+def deletar(conta):
+    cursor.execute("DELETE FROM users WHERE conta = ? ", (conta,))
+    conection.commit()
+    if cursor.rowcount == 0:
+        print("Erro: Nenhuma conta encontrada com esse número!\n")
+    else:
+        print(f"Conta {conta} deletada com sucesso!\n")
+    
 
 def ler():
-    print("Contas Registradas")
+    print("Contas Registradas: \n")
     tabela_pessoa = cursor.execute("SELECT * FROM users").fetchall()
     for dados in tabela_pessoa:
         print(dados)
-    print("\n")    
-
-
-
-
+    print("\n")
 
 
 while True:
     while True:
         try:
-            op = int (input (" Bem vindo ao Sistema bancario ADM\n" \
-                "deseja: \n" \
-                "1 - Abrir Conta. \n" \
-                "2 - Ajustar Valores. \n" \
-                "3 - Excluir Conta. \n"\
-                "4 - Sair.\n" \
-                "Sua Opção :  "))
+            op = int(
+                input(
+                    " Bem vindo ao Sistema bancario ADM\n"
+                    "deseja: \n"
+                    "1 - Abrir Conta. \n"
+                    "2 - Ajustar Valores. \n"
+                    "3 - Excluir Conta. \n" 
+                    "4 - Consultar Contas \n"
+                    "5 - Sair.\n"
+                    "Sua Opção :  "
+                )
+            )
             break
         except ValueError:
-             print("Digite uma opção válida")
-    if op < 1 or op > 4:
+            print("Digite uma opção válida")
+    if op < 1 or op > 5:
         print("Opção inválida!")
     elif op == 1:
         while True:
             try:
                 nome = input("Digite o Nome do Cliente: ")
                 conta = int(input("Digite a conta do cliente: "))
-                valor = float(input( "Dgite o valor que será Aberto: R$"))
+                valor = float(input("Dgite o valor que será Aberto: R$"))
 
-                abrirConta(nome=nome, conta=conta, valor=valor )
+                abrirConta(nome=nome, conta=conta, valor=valor)
                 break
             except ValueError:
-                print( "Digite valores válidos")
-        
-    else :
-       print ( " Obrigado pro usar nosso programa!")
-       break        
+                print("Digite valores válidos")
+
+    elif op == 2 :
+        while True:
+            try:
+                conta = input("Digite o a conta: ")
+                novo_valor = float( input( "Digite o Valor: R$"))
+
+                atualizar( conta=conta , novo_valor=novo_valor)
+                break
+            except ValueError:
+                 print("Digite valores válidos\n")
+
+    elif op == 3:
+        while True:
+            try:
+                conta = input("Qual conta deseja deletar? \n" \
+                "Conta: ")
+
+                deletar (conta=conta)
+                break
+            except ValueError:
+                    print("Digite valores válidos\n")     
+
+    else:
+        print(" Obrigado pro usar nosso programa!")
+        break
 
 
 conection.close()
