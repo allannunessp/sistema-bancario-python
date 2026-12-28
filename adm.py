@@ -52,12 +52,26 @@ def ler():
     print("\n")
 
 
+def lerConta(conta):
+    dados = cursor.execute(
+        "SELECT  nome, conta, valor FROM users WHERE conta = ? ",(conta,)).fetchone()
+
+    if dados is None:
+        print(f"Conta '{conta}' não encontrada!\n")
+    else:
+        nome, conta_db, valor = dados
+        print("\n--- DADOS DA CONTA ---")
+        print(f"Titular: {nome}")
+        print(f"Conta:   {conta_db}")
+        print(f"Saldo:   R$ {valor:.2f}")
+        print("-" * 22 + "\n")
+
+
 while True:
     while True:
         try:
             op = int(
-                input(
-                    " Bem vindo ao Sistema bancario ADM\n"
+                input("Bem vindo ao Sistema bancario ADM\n"
                     "deseja: \n"
                     "1 - Abrir Conta. \n"
                     "2 - Ajustar Valores. \n"
@@ -106,8 +120,34 @@ while True:
             except ValueError:
                     print("Digite valores válidos\n")     
 
+    elif op == 4 :
+        while True:
+            try:
+                sop = int(input( "1 - Conta espeficia. \n" \
+                "2 - Todas as Contas. \n" \
+                "Digite a Opção:"
+                ))
+                if sop == 1 or sop == 2:
+                    break
+                else:
+                    print ( " Digite um valor entre 1 e 2.\n")
+            except ValueError:
+                print("Digite valores válidos\n")
+        if sop == 1 :
+            while True:
+                try:
+                    conta = input("Digite a conta: ")
+                    lerConta(conta=conta)
+
+                    break
+                except ValueError:
+                    print("Digite valores válidos\n")
+        else:
+            ler()
+            
+
     else:
-        print(" Obrigado pro usar nosso programa!")
+        print("Obrigado pro usar nosso programa!")
         break
 
 
