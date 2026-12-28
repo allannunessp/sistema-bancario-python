@@ -199,22 +199,19 @@ while True:
             try:
                 trasnferv = float(input("\nDigite o valor que deseja transferir: R$"))
                 trasnferc = input("\nDigite a conta que sera contemplada: ")
-                if trasnferv<= 0 or trasnferc <= 0:
+                if trasnferv<= 0:
                     print("o valor deve ser superior a R$0.00")
+                elif trasnferc == "":
+                    print("Digite um número de conta válido!")
                 else:
                     break
             except ValueError:
                 print("Digite um valor numerico!")
                 
         tranfer( conta=conta , valor_transf=trasnferv, conta_transf=trasnferc)
-
     elif op == 4:
-        print("Opção Consultar Saldo selecionada...")
-
+        saldo(conta=conta)
     else:
         print("\nEstaremos encerrando as operações!")
-        break
-    
-
-    
+        break 
 print("\nObrigado por usar o banco Python\n\n")                
