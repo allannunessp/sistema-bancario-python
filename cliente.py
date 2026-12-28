@@ -1,7 +1,7 @@
 import sqlite3
 
 conection =  sqlite3.connect("banco.db")
-cursor = conection.cursor
+cursor = conection.cursor()
 
 cursor.execute("""
 CREATE TABLE IF NOT EXISTS users (
@@ -21,7 +21,7 @@ def log ( conta , nome):
         print(f"Conta '{conta}' não encontrada!\n")
         return False
     else:
-        print("Acesso liberado, {nome}!")
+        print(f"Acesso liberado, {nome}!")
         return True    
 
 def saque (conta , valor_saque):
@@ -152,6 +152,69 @@ while True:
         print ("Nome ou Conta estão errados, por favor, tente outra vez\n")
 
 while True:
-    try
-        op = int(input(" Bem vindo ao Banco "
-        ))
+    while True:
+        try: 
+            op = int(input("Bem vindo ao Banco Coral! \n" \
+            "Qual operação deseja realizar ? \n" \
+            "1 - Saque \n" \
+            "2 - Depósito \n" \
+            "3 - Tranferencia e PIX \n" \
+            "4 - Consultar Saldo\n" \
+            "5 - Sair\n" \
+            "\nOpcão: "
+            ))
+            break
+        except ValueError:
+            print("Digite uma opção valida!\n")
+    if op < 1 or op > 6 :
+        print("Opção invalida!")
+    elif op == 1:
+        while True:
+            try:
+                saquev = float(input("\nDigite o valor de deseja sacar: R$"))
+
+                if saquev <= 0:
+                    print("o valor deve ser superior a R$0.00")
+                else:
+                    break
+            except ValueError:
+                print("Digite um valor numerico!")
+
+        saque ( conta=conta , valor_saque=saquev )
+    elif op == 2:
+        while True:
+                try:
+                    depositov = float(input("\nDigite o valor de deseja depositar: R$"))
+        
+                    if depositov <= 0:
+                            print("o valor deve ser superior a R$0.00")
+                    else:
+                        break
+                except ValueError:
+                        print("Digite um valor numerico!")
+        
+        deposito( conta=conta , valor_deposito=depositov )
+    elif op == 3:
+        while True:
+            try:
+                trasnferv = float(input("\nDigite o valor que deseja transferir: R$"))
+                trasnferc = input("\nDigite a conta que sera contemplada: ")
+                if trasnferv<= 0 or trasnferc <= 0:
+                    print("o valor deve ser superior a R$0.00")
+                else:
+                    break
+            except ValueError:
+                print("Digite um valor numerico!")
+                
+        tranfer( conta=conta , valor_transf=trasnferv, conta_transf=trasnferc)
+
+    elif op == 4:
+        print("Opção Consultar Saldo selecionada...")
+
+    else:
+        print("\nEstaremos encerrando as operações!")
+        break
+    
+
+    
+print("\nObrigado por usar o banco Python\n\n")                
