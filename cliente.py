@@ -149,13 +149,13 @@ while True:
 
         
     except ValueError:
-        print ("Nome ou Conta estão errados, por favor, tente outra vez\n")
+        print ("\nNome ou Conta estão errados, por favor, tente outra vez\n")
 
 while True:
     while True:
         try: 
-            op = int(input("Bem vindo ao Banco Coral! \n" \
-            "Qual operação deseja realizar ? \n" \
+            op = int(input("\n----------------Banco Coral----------------\n" \
+            f"Qual operação deseja realizar {nome} ? \n" \
             "1 - Saque \n" \
             "2 - Depósito \n" \
             "3 - Tranferencia e PIX \n" \
@@ -212,6 +212,7 @@ while True:
     elif op == 4:
         saldo(conta=conta)
     else:
-        print("\nEstaremos encerrando as operações!")
+        print("\nEstaremos encerrando as operações!\n")
         break 
-print("\nObrigado por usar o banco Python\n\n")                
+
+print("\nObrigado por usar o banco Python\n\n")
